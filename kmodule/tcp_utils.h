@@ -20,11 +20,22 @@
 #ifndef _PEPDNA_TCP_UTILS_H
 #define _PEPDNA_TCP_UTILS_H
 
+#include <linux/version.h>  /* included for KERNEL_VERSION */
 #include <linux/types.h>    /* included for unsigned int     */
 #include <linux/net.h>	    /* included for struct socket    */
 #include <linux/in.h>	    /* included for struct in_addr   */
 #include <net/sock.h>	    /* included for struct sock      */
 
+#ifndef timer_container_of
+#define timer_container_of(var, callback_timer, timer_fieldname) \
+	from_timer(var, callback_timer, timer_fieldname)
+#endif
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 19, 0)
+#define pepdna_sockaddr struct sockaddr_unsized
+#else
+#define pepdna_sockaddr struct sockaddr
+#endif
 
 /* Socket receive buffer sizes */
 #define RCVBUF_MIN 8*1024*1024 /* 8388608 */

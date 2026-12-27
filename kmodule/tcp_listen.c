@@ -43,7 +43,7 @@ static void pepdna_tcp_listen_data_ready(struct sock *sk)
 	/* Retrieve the original callback under lock */
 	read_lock_bh(&sk->sk_callback_lock);
 	original_callback = sk->sk_user_data;
-	if (!original_callback) { 
+	if (!original_callback) {
 		/* Check for teardown race condition */
 		pep_dbg("Socket callback data is NULL, possible teardown");
 		original_callback = sk->sk_data_ready;
@@ -111,7 +111,7 @@ int pepdna_tcp_listen_init(struct pepsrv *srv)
 	addr_len              = sizeof(saddr);
 
 	/* Bind socket to address */
-	rc = kernel_bind(sock, (struct sockaddr *)&saddr, addr_len);
+	rc = kernel_bind(sock, (pepdna_sockaddr *)&saddr, addr_len);
 	if (rc < 0) {
 		pep_err("Failed to bind to port %d, error %d", srv->port, rc);
 		goto err_bind;
@@ -131,6 +131,7 @@ int pepdna_tcp_listen_init(struct pepsrv *srv)
 err_listen:
 err_bind:
 	sock_release(sock);
+	srv->listener = NULL;
 	return rc;
 }
 

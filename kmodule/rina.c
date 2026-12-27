@@ -39,7 +39,7 @@
 
 void rina_zombie_timeout(struct timer_list *t)
 {
-	struct pepcon *con = from_timer(con, t, zombie_timer);
+	struct pepcon *con = timer_container_of(con, t, zombie_timer);
 
 	/* Ask userspace fallocator to dealloc. the flow */
 	pepdna_nl_sendmsg(0, 0, 0, 0, con->id, atomic_read(&con->port_id),

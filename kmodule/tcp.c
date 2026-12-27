@@ -30,7 +30,7 @@
  */
 void tcp_zombie_timeout(struct timer_list *t)
 {
-	struct pepcon *con = from_timer(con, t, zombie_timer);
+	struct pepcon *con = timer_container_of(con, t, zombie_timer);
 
 	put_con(con);
 }

@@ -101,7 +101,7 @@ void pepdna_tcp_connect(struct work_struct *work)
 
 #ifndef CONFIG_PEPDNA_LOCAL_SENDER
 	/* Bind to source address to spoof client */
-	rc = kernel_bind(sock, (struct sockaddr *)&saddr, sizeof(saddr));
+	rc = kernel_bind(sock, (pepdna_sockaddr *)&saddr, sizeof(saddr));
 	if (rc < 0) {
 		pep_err("Failed to bind to source address, error %d", rc);
 		sock_release(sock);
@@ -115,7 +115,7 @@ void pepdna_tcp_connect(struct work_struct *work)
 
 	/* Connect to destination but do not try forever */
 	tcp_sock_set_syncnt(sock->sk, 2);
-	rc = kernel_connect(sock, (struct sockaddr *)&daddr, sizeof(daddr), 0);
+	rc = kernel_connect(sock, (pepdna_sockaddr *)&daddr, sizeof(daddr), 0);
 	if (rc < 0 && rc != -EINPROGRESS) {
 		pep_err("Failed to connect to %s:%d, error %d (%s)", to,
 				ntohs(daddr.sin_port), rc,
